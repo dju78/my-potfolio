@@ -7,6 +7,13 @@ const navMenu   = document.getElementById('navMenu');
 const navLinks  = navMenu.querySelectorAll('a');
 const mobileNav = window.matchMedia('(max-width: 860px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Position the menu below the actual sticky header, including wrapped text.
+function syncNavHeight() {
+    navbar.style.setProperty('--nav-height', `${navbar.offsetHeight}px`);
+}
+syncNavHeight();
+if ('ResizeObserver' in window) new ResizeObserver(syncNavHeight).observe(navbar);
+else window.addEventListener('resize', syncNavHeight);
 function closeMobileNav(restoreFocus = false) {
     navMenu.classList.remove('active');
     navToggle.setAttribute('aria-expanded', 'false');

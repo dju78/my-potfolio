@@ -83,7 +83,7 @@ body:has(.premium-home) .navbar :is(a, button):focus-visible {
 }
 @media (max-width: 860px) {
     body:has(.premium-home) .nav-menu{background:#10232d;border-color:#29414a}
-    body:has(.premium-home) .nav-menu { max-height: calc(100dvh - 65px); overflow-y: auto; }
+    body:has(.premium-home) .nav-menu { max-height: calc(100dvh - var(--nav-height, 65px)); overflow-y: auto; }
     body:has(.premium-home) .nav-menu:not(.active) { visibility: hidden; }
 }
 

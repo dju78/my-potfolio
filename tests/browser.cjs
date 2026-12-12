@@ -22,6 +22,7 @@ const { spawn } = require('node:child_process');
     for (const width of [320,375,768,1280]) {
       await page.setViewportSize({width,height:900});
       for (const route of ['/', '/awards/', '/experience/', '/projects/', '/policy-contributions/']) {
+        console.log('Checking', route, 'at', width, 'px');
         await page.goto(base+route,{waitUntil:'domcontentloaded'});
         await page.locator('#main-content').waitFor();
         await page.keyboard.press('Tab');
@@ -33,6 +34,8 @@ const { spawn } = require('node:child_process');
           assert.equal(await toggle.getAttribute('aria-expanded'),'false');
           await toggle.click();
           assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+          const menuBelowHeader = await page.locator('#navMenu').evaluate(el => el.getBoundingClientRect().top >= document.getElementById('navbar').getBoundingClientRect().bottom - 1);
+          assert.ok(menuBelowHeader,route+' menu must not overlap its header at '+width);
           const research=page.locator('[data-dropdown="research"]');
           if(await research.count()){
             await research.click();

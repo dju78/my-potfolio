@@ -1263,7 +1263,7 @@ a:focus-visible, .btn:focus-visible {
     .nav-brand   { font-size: clamp(17px, 4.2vw, 22px); }
     .nav-toggle  { display:flex; }
     .nav-menu {
-        position:fixed; top:65px; left:-100%; flex-direction:column;
+        position:absolute; top:100%; left:-100%; flex-direction:column;
         align-items:stretch; background:#FFFFFF; width:100%;
         padding:20px 24px 28px; box-shadow:0 10px 25px rgba(0,0,0,.08);
         border-bottom:1px solid #E4E6EA; transition:left .3s ease; gap:16px;
@@ -1504,7 +1504,7 @@ a:focus-visible, .btn:focus-visible {
 #main-content, section[id], .project-card[id] { scroll-margin-top: 90px; }
 .navbar :is(a, button):focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #2563a0; outline-offset: 3px; }
 @media (max-width: 860px) {
-    .nav-menu { max-height: calc(100vh - 65px); max-height: calc(100dvh - 65px); overflow-y: auto; }
+    .nav-menu { max-height: calc(100vh - var(--nav-height, 65px)); max-height: calc(100dvh - var(--nav-height, 65px)); overflow-y: auto; }
     .nav-menu:not(.active) { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1522,4 +1522,10 @@ a:focus-visible, .btn:focus-visible {
   .timeline-date, .btn { white-space: normal; }
   .timeline-content, .award-card, .project-card, .policy-card, .fpc-card { min-width: 0; }
   .contact-info { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { position: relative; z-index: 1002; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; flex-shrink: 0; }
+  .nav-menu { right: auto; box-sizing: border-box; }
+  .nav-menu:not(.active) { pointer-events: none; }
 }

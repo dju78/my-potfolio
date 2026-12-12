@@ -50,37 +50,7 @@
     <a class="p-skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===================== NAVBAR ===================== -->
-    <header class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-brand">Daramola Joseph Omoyele</a>
-            <nav class="nav-menu" id="navMenu" aria-label="Main">
-                <a href="/projects/" class="nav-link{% if page.url == '/projects/' %} active{% endif %}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Work</a>
-                <div class="nav-item-dropdown">
-                    <button class="nav-link nav-dropdown-toggle" aria-controls="research-menu" aria-expanded="false" data-dropdown="research">Research</button>
-                    <ul class="nav-dropdown" id="research-menu" aria-label="Research submenu">
-                        <li><a href="/academic-research/" class="nav-dropdown-link{% if page.url == '/academic-research/' %} active{% endif %}"{% if page.url == '/academic-research/' %} aria-current="page"{% endif %}>Academic Research</a></li>
-                        <li><a href="/publications/" class="nav-dropdown-link{% if page.url == '/publications/' %} active{% endif %}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a></li>
-                        <li><a href="/books/" class="nav-dropdown-link{% if page.url == '/books/' %} active{% endif %}"{% if page.url == '/books/' %} aria-current="page"{% endif %}>Books</a></li>
-                        <li><a href="/public-engagement/" class="nav-dropdown-link{% if page.url == '/public-engagement/' %} active{% endif %}"{% if page.url == '/public-engagement/' %} aria-current="page"{% endif %}>Media</a></li>
-                    </ul>
-                </div>
-                <div class="nav-item-dropdown">
-                    <button class="nav-link nav-dropdown-toggle" aria-controls="policy-menu" aria-expanded="false" data-dropdown="policy">Policy</button>
-                    <ul class="nav-dropdown" id="policy-menu" aria-label="Policy submenu">
-                        <li><a href="/policy-contributions/" class="nav-dropdown-link{% if page.url == '/policy-contributions/' %} active{% endif %}"{% if page.url == '/policy-contributions/' %} aria-current="page"{% endif %}>Policy Work</a></li>
-                        <li><a href="/impact/" class="nav-dropdown-link{% if page.url == '/impact/' %} active{% endif %}"{% if page.url == '/impact/' %} aria-current="page"{% endif %}>Impact</a></li>
-                    </ul>
-                </div>
-                <a href="/awards/" class="nav-link{% if page.url == '/awards/' %} active{% endif %}"{% if page.url == '/awards/' %} aria-current="page"{% endif %}>Honours</a>
-                <a href="/experience/" class="nav-link{% if page.url == '/experience/' %} active{% endif %}"{% if page.url == '/experience/' %} aria-current="page"{% endif %}>Experience</a>
-                <a href="/cv/" class="nav-link{% if page.url == '/cv/' %} active{% endif %}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
-                <a href="mailto:info@jomovate.com" class="nav-cta">Contact</a>
-            </nav>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
+    {% include "navigation.njk" %}
 
     {% if page.url == "/" %}
     {{ content | safe }}
