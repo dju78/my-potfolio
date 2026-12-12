@@ -1,0 +1,37 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve('_site');
+const pages = ['/', '/awards/', '/experience/', '/projects/', '/cv/', '/academic-research/', '/publications/', '/books/', '/policy-contributions/', '/expertise/', '/impact/', '/public-engagement/', '/contact/'];
+const html = url => fs.readFileSync(path.join(root, url, 'index.html'), 'utf8');
+test('core portfolio routes, navigation and skip targets exist', () => {
+  for (const url of pages) {
+    const source = html(url);
+    assert.ok(/id="main-content"/.test(source), url + " missing skip target");
+    assert.ok(/href="#main-content"/.test(source), url + " missing skip link");
+    assert.ok(/<h1\b/i.test(source), url + " missing h1");
+    assert.ok(/<link[^>]+rel="canonical"/i.test(source), url + " missing canonical");
+  }
+});
+test('homepage local assets and project fragments resolve', () => {
+  const source = html('/');
+  const targets = [...source.matchAll(/\b(?:href|src)="(\/[^"?#]*)(?:#([^"]+))?"/g)];
+  for (const [, url, fragment] of targets) {
+    if (url.startsWith('//')) continue;
+    const target = path.join(root, url, url.endsWith('/') ? 'index.html' : '');
+    assert.ok(fs.existsSync(target), url);
+    if (fragment && url.endsWith('/')) assert.ok(html(url).includes('id="' + fragment + '"'), url + '#' + fragment);
+  }
+});
+test('downloadable CV formats and award images exist', () => {
+  const pdf = fs.readFileSync(path.join(root, 'Daramola_Joseph_Omoyele_CV.pdf'));
+  const docx = fs.readFileSync(path.join(root, 'Daramola_Joseph_Omoyele_CV.docx'));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal(docx.subarray(0, 2).toString(), 'PK');
+  for (const name of ['certificate', 'sash']) {
+    const source = fs.readFileSync(path.join(root, 'images', 'takete-cultural-ambassador-' + name + '.svg'), 'utf8');
+    assert.match(source, /<svg\b/);
+    assert.match(source, /data:image\/jpeg;base64,/);
+  }
+});

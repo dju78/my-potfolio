@@ -99,32 +99,12 @@
 </head>
 
 <body>
+    <a class="p-skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===================== NAVBAR ===================== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-brand">
-                <img src="/djo-portfolio-logo.png" alt="DJO professional portfolio logo" title="Daramola Joseph Omoyele Logo" class="nav-logo-img">
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="/"                      class="nav-link">Home</a></li>
-                <li><a href="/policy-contributions/"  class="nav-link">Featured</a></li>
-                <li><a href="/projects/"              class="nav-link">Projects</a></li>
-                <li><a href="/academic-research/"     class="nav-link">Academic Research</a></li>
-                <li><a href="/policy-contributions/" class="nav-link active">Policy</a></li>
-                <li><a href="/cv/"                    class="nav-link">CV</a></li>
-                <li><a href="/contact/"               class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-right">
-                <a href="/contact/" class="nav-cta">Let's Connect</a>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
-        </div>
-    </nav>
+    {% include "navigation.njk" %}
 
-    <main class="pc-page">
+    <main class="pc-page" id="main-content" tabindex="-1">
         <div class="container">
 
             <nav class="pc-breadcrumb" aria-label="Breadcrumb">
