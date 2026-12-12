@@ -44,7 +44,8 @@ const { spawn } = require('node:child_process');
           assert.equal(await page.locator('#navMenu').evaluate(el=>getComputedStyle(el).visibility),'hidden');
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' horizontal overflow at '+width);
+        const overflow = await page.evaluate(() => ({width:innerWidth, scroll:document.documentElement.scrollWidth, elements:[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.right>innerWidth+1 && getComputedStyle(el).position!=='fixed' && !el.closest('.nav-menu:not(.active)');}).slice(0,12).map(el=>({tag:el.tagName,cls:typeof el.className==='string'?el.className:'svg',right:Math.round(el.getBoundingClientRect().right)}))}));
+        assert.ok(overflow.scroll<=overflow.width+1,route+' horizontal overflow at '+width+': '+JSON.stringify(overflow));
         if(route==='/' && [375,1280].includes(width)){
           await page.screenshot({path:path.join(out,'home-'+width+'.png'),fullPage:true,animations:'disabled'});
           await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
