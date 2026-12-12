@@ -5,6 +5,14 @@ const navbar    = document.getElementById('navbar');
 const navToggle = document.getElementById('navToggle');
 const navMenu   = document.getElementById('navMenu');
 const navLinks  = navMenu.querySelectorAll('a');
+const mobileNav = window.matchMedia('(max-width: 860px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function closeMobileNav(restoreFocus = false) {
+    navMenu.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    closeAllDropdowns();
+    if (restoreFocus && mobileNav.matches) navToggle.focus();
+}
 
 window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
@@ -12,21 +20,18 @@ window.addEventListener('scroll', () => {
 
 navToggle.addEventListener('click', () => {
     const open = navMenu.classList.toggle('active');
-    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    if (!open) closeAllDropdowns();
 });
 
 navLinks.forEach(link => link.addEventListener('click', () => {
-    navMenu.classList.remove('active');
-    navToggle.setAttribute('aria-expanded', 'false');
-    closeAllDropdowns();
+    closeMobileNav(mobileNav.matches && link.target === '_blank');
 }));
+mobileNav.addEventListener('change', () => closeMobileNav());
 
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !event.defaultPrevented && navMenu.classList.contains('active')) {
-        navMenu.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-        closeAllDropdowns();
-        navToggle.focus();
+        closeMobileNav(true);
     }
 });
 
@@ -58,6 +63,7 @@ dropdownToggles.forEach(toggle => {
             e.preventDefault();
             const isOpen = toggle.getAttribute('aria-expanded') === 'true';
             if (!isOpen) {
+                closeAllDropdowns();
                 parent.classList.add('active');
                 toggle.setAttribute('aria-expanded', 'true');
                 dropdown.classList.add('active');
@@ -99,28 +105,12 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-
-function setActiveNav() {
-    let current = '';
-    sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 220) current = s.id;
-    });
-    navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-    });
-}
-window.addEventListener('scroll', setActiveNav, { passive: true });
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+// Native fragment navigation preserves keyboard focus, URL history and
+// browser accessibility behavior. CSS handles sticky-header offsets.
+document.querySelectorAll('a[href="#main-content"]').forEach(anchor => {
+    anchor.addEventListener('click', () => {
+        const target = document.getElementById('main-content');
+        if (target) target.focus({ preventScroll: true });
     });
 });
 
@@ -204,7 +194,7 @@ function animateCounter(el) {
 
 // Observe the metrics strip (new dashboard counters)
 const metricsStrip = document.querySelector('.metrics-strip');
-if (metricsStrip) {
+if (metricsStrip && !reducedMotion.matches && 'IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -222,8 +212,10 @@ const projectCards = document.querySelectorAll('.project-card');
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        filterBtns.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+        });
 
         const filter = btn.dataset.filter;
         projectCards.forEach(card => {
@@ -288,11 +280,3 @@ document.querySelectorAll('.timeline-item').forEach(item => {
 const footerYear = document.getElementById('footer-year');
 if (footerYear) footerYear.textContent = new Date().getFullYear();
 
-// ===========================
-// Page Load Fade-In
-// ===========================
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.4s ease';
-    requestAnimationFrame(() => requestAnimationFrame(() => { document.body.style.opacity = '1'; }));
-});
