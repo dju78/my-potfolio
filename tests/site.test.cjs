@@ -8,10 +8,10 @@ const html = url => fs.readFileSync(path.join(root, url, 'index.html'), 'utf8');
 test('core portfolio routes, navigation and skip targets exist', () => {
   for (const url of pages) {
     const source = html(url);
-    assert.match(source, /id="main-content"/, url);
-    assert.match(source, /href="#main-content"/, url);
-    assert.match(source, /<h1\b/i, url);
-    assert.match(source, /<link[^>]+rel="canonical"/i, url);
+    assert.ok(/id="main-content"/.test(source), url + " missing skip target");
+    assert.ok(/href="#main-content"/.test(source), url + " missing skip link");
+    assert.ok(/<h1\b/i.test(source), url + " missing h1");
+    assert.ok(/<link[^>]+rel="canonical"/i.test(source), url + " missing canonical");
   }
 });
 test('homepage local assets and project fragments resolve', () => {

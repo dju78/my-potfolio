@@ -18,3 +18,13 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: node --check src/script.js
+      - name: Install browser audit tools
+        run: npm install --no-save --package-lock=false playwright@1.51.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-browser-audit
+          path: audit-results/
+          if-no-files-found: ignore
