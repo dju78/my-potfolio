@@ -35,3 +35,16 @@ test('downloadable CV formats and award images exist', () => {
     assert.match(source, /data:image\/jpeg;base64,/);
   }
 });
+
+test('new Business Intelligence publication is featured without removing the Power BI book', () => {
+  for (const route of ['/', '/books/']) {
+    const source = html(route);
+    assert.match(source, /id="business-intelligence-book"/);
+    assert.match(source, /id="power-bi-book"/);
+    assert.match(source, /B0HX4MSWHD/);
+    assert.match(source, /B0HRCGMWMF/);
+    assert.match(source, /979-8155225959/);
+    assert.match(source, /556 pages/);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'images', 'business-intelligence-cover.jpg')));
+});

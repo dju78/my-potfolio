@@ -1,19 +1,25 @@
-{% for book in collections.books %}
-{% if book.data.featured %}
-<article class="featured-book" id="power-bi-book" aria-labelledby="power-bi-book-title">
+{% macro renderFeaturedBook(book) %}
+{% set featureId = book.data.featureId or "power-bi-book" %}
+<article class="featured-book" id="{{ featureId }}" aria-labelledby="{{ featureId }}-title">
     <img src="{{ book.data.image }}" alt="Cover of {{ book.data.title }}" width="280" height="400" loading="lazy">
     <div class="featured-book-copy">
         <p class="kicker">Featured book</p>
-        <h2 id="power-bi-book-title">{{ book.data.title }}</h2>
+        <h2 id="{{ featureId }}-title">{{ book.data.title }}</h2>
         <p><strong>{{ book.data.subtitle }}</strong></p>
-        <p class="featured-book-meta">By {{ book.data.author }} · {{ book.data.year }} · ISBN {{ book.data.isbn }}</p>
+        <p class="featured-book-meta">By {{ book.data.author }} · {{ book.data.year }} · ISBN {{ book.data.isbn }}{% if book.data.pages %} · {{ book.data.pages }} pages{% endif %}{% if book.data.publicationDate %} · Published {{ book.data.publicationDate }}{% endif %}</p>
         {{ book.templateContent | safe }}
         <div class="featured-book-links">
-            <a class="btn btn-primary" href="{{ book.data.resources }}">Datasets and exercises</a>
-            <a class="more" href="{{ book.data.link }}">Paperback on Amazon UK</a>
-            <a class="more" href="{{ book.data.kindle }}">Kindle on Amazon UK</a>
+            {% if book.data.resources %}<a class="btn btn-primary" href="{{ book.data.resources }}">Datasets and exercises</a>{% endif %}
+            <a class="{% if book.data.resources %}more{% else %}btn btn-primary{% endif %}" href="{{ book.data.link }}">Paperback on Amazon UK</a>
+            {% if book.data.kindle %}<a class="more" href="{{ book.data.kindle }}">Kindle on Amazon UK</a>{% endif %}
+            {% if book.data.publication %}<a class="more" href="{{ book.data.publication }}">Publication details and citation</a>{% endif %}
         </div>
     </div>
 </article>
-{% endif %}
+{% endmacro %}
+{% for book in collections.books %}
+{% if book.data.featured and book.data.featureId %}{{ renderFeaturedBook(book) }}{% endif %}
+{% endfor %}
+{% for book in collections.books %}
+{% if book.data.featured and not book.data.featureId %}{{ renderFeaturedBook(book) }}{% endif %}
 {% endfor %}
