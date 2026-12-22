@@ -321,6 +321,7 @@ def build_pdf():
     # 7. SELECTED PUBLICATIONS & POLICY CONTRIBUTIONS
     story.append(Paragraph("SELECTED PUBLICATIONS &amp; POLICY CONTRIBUTIONS", styles['CVHeading']))
     pub_items = [
+        ("Book:", "Business Intelligence: From Trusted Data to Strategic Decisions. Independently published (2026), 556 pages. ISBN: 979-8155225959."),
         ("Journal Article:", "Administrative Reach and State Capacity: Interoperability Failures in Nigeria's Digital Identification Infrastructure. International Journal of Development and Economic Sustainability, Vol. 14(1), pp. 33–44 (2026). DOI: 10.37745/ijdes.13/vol14n13344"),
         ("Journal Article:", "Dynamics of Foreign Direct Investment and Economic Growth in SADC Countries: A Panel Data Analysis. Journal of Cultural Analysis and Social Change, Vol. 11(2), pp. 222–230 (2026)."),
         ("Regulatory Submission (Ofgem):", "Consultation response on open data standards in the energy sector, focusing on data validation, schema stability, and accessibility for smaller users (2024)."),

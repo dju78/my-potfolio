@@ -276,6 +276,7 @@ for p_title, p_desc in projects_cv:
 # 7. PUBLICATIONS & POLICY CONTRIBUTIONS
 add_heading_1("Selected Publications & Policy Contributions")
 pubs_cv = [
+    ("Book: ", "Business Intelligence: From Trusted Data to Strategic Decisions. Independently published (2026), 556 pages. ISBN: 979-8155225959."),
     ("Journal Article: ", "Administrative Reach and State Capacity: Interoperability Failures in Nigeria's Digital Identification Infrastructure. International Journal of Development and Economic Sustainability, Vol. 14(1), pp. 33–44 (2026). DOI: 10.37745/ijdes.13/vol14n13344"),
     ("Journal Article: ", "Dynamics of Foreign Direct Investment and Economic Growth in SADC Countries: A Panel Data Analysis. Journal of Cultural Analysis and Social Change, Vol. 11(2), pp. 222–230 (2026)."),
     ("Regulatory Submission (Ofgem): ", "Consultation response on open data standards in the energy sector, focusing on data validation, schema stability, and accessibility for smaller users (2024)."),
@@ -298,5 +299,14 @@ for p_tag, p_detail in pubs_cv:
     r_det.font.size = Pt(10.5)
     r_det.font.color.rgb = COLOR_CHARCOAL
 
+# Keep the existing CV layout compact after the manual second-page break.
+# Preserve font sizes and all entries; avoid a third page of stranded bullets.
+after_break = False
+for paragraph in doc.paragraphs:
+    if paragraph._p.xpath('.//w:br[@w:type="page"]'):
+        after_break = True
+        continue
+    if after_break and isinstance(paragraph.paragraph_format.line_spacing, float) and paragraph.paragraph_format.line_spacing > 1.0:
+        paragraph.paragraph_format.line_spacing = 1.0
 doc.save("public/Daramola_Joseph_Omoyele_CV.docx")
 print("Saved public/Daramola_Joseph_Omoyele_CV.docx successfully")
