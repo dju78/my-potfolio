@@ -23,3 +23,5 @@
 {% for book in collections.books %}
 {% if book.data.featured and not book.data.featureId %}{{ renderFeaturedBook(book) }}{% endif %}
 {% endfor %}
+
+<div class="featured-book-links"><a class="more" href="https://www.amazon.com/author/daramola_omoyele" target="_blank" rel="noopener noreferrer">View all my books on Amazon →</a></div>
