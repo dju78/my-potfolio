@@ -4,12 +4,12 @@ subtitle: "A Practical Guide to Tax Queries, Audits, Assessments, Record-Keeping
 year: 2026
 isbn: "9798248507344"
 asin: "B0GNML97C6"
-image: "/images/sme_tax_handbook_cover.png"
-link: "https://www.amazon.com/dp/B0GNML97C6"
+image: "/images/nigerian-sme-tax-compliance-cover.jpg"
+link: "https://www.amazon.co.uk/dp/B0GNML97C6"
 ---
 A practical handbook explaining tax compliance procedures for small and medium-sized enterprises in Nigeria, including handling tax queries, audits, assessments, objections, and dispute resolution.
 
-[Buy on Amazon](https://www.amazon.com/dp/B0GNML97C6)
+[Buy on Amazon](https://www.amazon.co.uk/dp/B0GNML97C6)
 
 ### Nigerian SME Tax Compliance: Book and Video Guide
 

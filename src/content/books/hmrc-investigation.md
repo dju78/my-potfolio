@@ -3,12 +3,12 @@ title: "How HMRC Really Selects Businesses for Investigation"
 subtitle: "The Hidden Triggers, Risk Signals, and Tax Mistakes That Put UK SMEs on HMRC's Radar"
 year: 2026
 isbn: "979-8246539712"
-image: "/images/hmrc_investigation_handbook_cover.png"
-link: "https://www.amazon.com/dp/B0GL1YXHBT"
+image: "/images/hmrc-investigations-cover.jpg"
+link: "https://www.amazon.co.uk/dp/B0GKX12DYD"
 ---
-A practitioner-focused book analysing HMRC's risk-based compliance approach, explaining behavioural, financial, and data-driven indicators. Paperback edition available.
+A practitioner-focused book analysing HMRC's risk-based compliance approach, explaining behavioural, financial, and data-driven indicators. Available in paperback, hardcover and Kindle editions.
 
-[Buy on Amazon](https://www.amazon.com/dp/B0GL1YXHBT)
+[Buy on Amazon](https://www.amazon.co.uk/dp/B0GKX12DYD)
 
 ### How HMRC Selects Businesses for Investigation: Book and Video Guide
 

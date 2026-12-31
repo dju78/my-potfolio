@@ -4,7 +4,7 @@ subtitle: "From Raw Data to Professional Dashboards"
 author: "DJ Omoyele"
 year: 2026
 isbn: "979-8141896279"
-image: "/images/power-bi-book-cover.jpg"
+image: "/images/power-bi-cover.jpg"
 link: "https://www.amazon.co.uk/dp/B0HRCGMWMF"
 kindle: "https://www.amazon.co.uk/dp/B0HRCSL4DX"
 resources: "https://learn.jomovate.com/power-bi-book/"

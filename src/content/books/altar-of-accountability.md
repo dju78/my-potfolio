@@ -3,8 +3,8 @@ title: "The Altar of Accountability"
 subtitle: "A Public-Interest Examination of Institutional Religion, Accountability, and Social Justice"
 year: 2026
 isbn: "979-8246609675"
-image: "/images/altar_of_accountability_cover.png"
-link: "https://www.amazon.com/dp/B0GL37765P"
+image: "/images/altar-of-accountability-cover.jpg"
+link: "https://www.amazon.co.uk/dp/B0GL37765P"
 ---
 This book examines the institutional role of religion in Nigeria and its relationship to governance, accountability, and social justice.
 

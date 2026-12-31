@@ -16,6 +16,7 @@ breadcrumbLabel: "Publications"
             <span class="section-tag">Thought Leadership</span>
             <h1>Published Journal Articles</h1>
             <p class="pc-hero-sub">Peer-reviewed journal articles across development economics, tax policy, and institutional analysis.</p>
+            <p class="pc-hero-sub">Two of these papers have been cited by other researchers. See <a href="https://scholar.google.com/citations?user=gw0w3s4AAAAJ" target="_blank" rel="noopener">Google Scholar</a> for current citation counts.</p>
         </header>
 
         <p class="fpc-xlink fpc-xlink-center"><a href="/policy-contributions/">Featured: Digital Identity Harmonisation in Nigeria, research, media &amp; policy relevance →</a></p>
@@ -23,7 +24,7 @@ breadcrumbLabel: "Publications"
             {% for article in collections.journal_articles | reverse %}
             <div class="publication-card journal-card reveal">
                 <h3>{{ article.data.title }}</h3>
-                <p class="pub-meta">{{ article.data.journal }}{% if article.data.volume %}, {{ article.data.volume }}{% endif %}{% if article.data.pages %}, pp. {{ article.data.pages }}{% endif %}{% if article.data.year %} ({{ article.data.year }}){% endif %}</p>
+                <p class="pub-meta">{{ article.data.journal }}{% if article.data.volume %}, {{ article.data.volume }}{% endif %}{% if article.data.articleNumber %}, Article {{ article.data.articleNumber }}{% elif article.data.pages %}, pp. {{ article.data.pages }}{% endif %}{% if article.data.year %} ({{ article.data.year }}){% endif %}</p>
                 {% if article.data.published %}<p class="pub-meta pub-published">Published {{ article.data.published }}</p>{% endif %}
                 {% if article.data.doi %}<p class="pub-doi"><a href="{{ article.data.doi }}" target="_blank" rel="noopener">DOI Link</a></p>{% endif %}
                 <div class="pub-summary">{{ article.templateContent | excerpt(2) }}</div>
