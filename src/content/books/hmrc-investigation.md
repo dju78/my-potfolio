@@ -2,7 +2,7 @@
 title: "How HMRC Really Selects Businesses for Investigation"
 subtitle: "The Hidden Triggers, Risk Signals, and Tax Mistakes That Put UK SMEs on HMRC's Radar"
 year: 2026
-isbn: "979-8246539712"
+isbn: "979-8246166314"
 image: "/images/hmrc-investigations-cover.jpg"
 link: "https://www.amazon.co.uk/dp/B0GKX12DYD"
 ---

@@ -13,7 +13,7 @@ This portfolio positions Daramola Joseph Omoyele primarily as a **Data and Resea
 - **Statistical Analysis & Economic Research** — peer-reviewed journal articles, working papers, econometric models (Panel ARDL), price index construction, and independent regulatory submissions
 - **Performance Analytics & Business Intelligence** — KPI monitoring, management decision support, operational insights, and dashboard systems in Power BI, Tableau, Shiny, and Excel
 - **Digital Product Development & Automation** — interactive analytical web applications (Streamlit/Python), financial calculation engines, and user-centred digital platforms
-- **Professional Experience** — 15+ years spanning public sector analytics, economic modelling, academic administration, and product business analysis
+- **Professional Experience** — Experience spanning public sector analytics, economic modelling, academic administration, and product business analysis
 
 ---
 
