@@ -37,7 +37,7 @@ test('downloadable CV formats and award images exist', () => {
 });
 
 test('new Business Intelligence publication is featured without removing the Power BI book', () => {
-  for (const route of ['/', '/books/']) {
+  for (const route of ['/books/']) {
     const source = html(route);
     assert.match(source, /id="business-intelligence-book"/);
     assert.match(source, /id="power-bi-book"/);
@@ -57,4 +57,10 @@ test('publication records use published details and real covers', () => {
   assert.match(books, /B0HXRSFTMS/);
   for (const [, src] of books.matchAll(/<img src="(\/images\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, src)), src);
   assert.doesNotMatch(books, /hmrc_investigation_handbook_cover|mtd_book_cover/);
+});
+
+test('homepage leads with work, and links to books without featuring them', () => {
+  const home = html('/');
+  assert.doesNotMatch(home, /class="featured-book"/);
+  assert.ok(home.indexOf('id="featured"') < home.indexOf('href="/books/">View books'));
 });
