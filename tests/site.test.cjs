@@ -48,3 +48,13 @@ test('new Business Intelligence publication is featured without removing the Pow
   }
   assert.ok(fs.existsSync(path.join(root, 'images', 'business-intelligence-cover.jpg')));
 });
+
+test('publication records use published details and real covers', () => {
+  const papers = html('/publications/');
+  assert.match(papers, /10\.1007\/s43546-026-01303-5/);
+  assert.match(papers, /Segun Emmanuel Kutu/);
+  const books = html('/books/');
+  assert.match(books, /B0HXRSFTMS/);
+  for (const [, src] of books.matchAll(/<img src="(\/images\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, src)), src);
+  assert.doesNotMatch(books, /hmrc_investigation_handbook_cover|mtd_book_cover/);
+});
